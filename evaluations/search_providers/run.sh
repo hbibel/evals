@@ -97,7 +97,7 @@ else
 fi
 
 dataset="$scratch/search_provider_scenarios.jsonl"
-TMPDIR="$scratch" uv run --project "$evaluation/../.." --group search-providers \
+TMPDIR="$scratch" uv run --project "$evaluation/../.." --package search-providers \
     python "$evaluation/prepare_dataset.py" --db "$snapshots/logs.db" \
     --librechat-collections "$snapshots/messages.gz" "$snapshots/conversations.gz" \
     --limit "$limit" --out "$dataset"

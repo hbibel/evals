@@ -24,6 +24,7 @@ def deployment(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
         shutil.copy(ROOT / name, repo / name)
     (repo / "src").symlink_to(ROOT / "src", target_is_directory=True)
     shutil.copy(EVALUATION / "prepare_dataset.py", evaluation)
+    shutil.copy(EVALUATION / "pyproject.toml", evaluation)
     shutil.copy(EVALUATION / "run.sh", evaluation)
 
     with closing(sqlite3.connect(tmp_path / "logs.db")) as db, db:
@@ -210,7 +211,7 @@ def test_combined_archive_produces_the_same_scenarios(
             "run",
             "--project",
             str(deployment.parents[1]),
-            "--group",
+            "--package",
             "search-providers",
             "python",
             str(deployment / "prepare_dataset.py"),

@@ -94,7 +94,7 @@ successfully prepared source pair. This doesn't require the SSH or container
 settings. A reuse run links to the original `snapshots/`, so keep that
 directory while other runs reference it.
 
-The runner defaults to 10 scenarios: at 10 repetitions per scenario, that's
+The runner defaults to 25 scenarios: at 10 repetitions per scenario, that's
 100 continuations per provider. Pass `--limit N` to choose a different positive
 maximum, for example `./evaluations/search_providers/run.sh --reuse-inputs --limit 5`.
 The limit applies after matching. Selection uses the lowest scenario ID hashes,
@@ -108,7 +108,7 @@ To prepare an existing combined archive without downloading fresh snapshots,
 run from the repository root:
 
 ```sh
-uv run --group search-providers python evaluations/search_providers/prepare_dataset.py \
+uv run --package search-providers python evaluations/search_providers/prepare_dataset.py \
   --db "$BIFROST_SNAPSHOT" --librechat "$LIBRECHAT_ARCHIVE" \
   --out evaluations/search_providers/data/manual/scratch/search_provider_scenarios.jsonl
 ```
@@ -137,6 +137,14 @@ For separate gzipped `mongodump --archive` exports, use
 The dataset represents retained conversations that can be traced to both
 sources. Unmatched turns may have been deleted from LibreChat, but the export
 does not establish why they are absent.
+
+### Run the tests
+
+From the repository root:
+
+```sh
+uv run --package search-providers --group dev pytest evaluations/search_providers
+```
 
 ### Run experiment across providers
 
