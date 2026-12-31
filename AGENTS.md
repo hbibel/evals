@@ -1,3 +1,5 @@
+# Project Agents instructions
+
 ## Project layout
 
 uv workspace rooted at the repository root.
@@ -11,3 +13,23 @@ uv workspace rooted at the repository root.
 - Run from the repo root with `uv run --package <name>`; add `--group dev` for
   tests and lint.
 - `evals_lib` stays stdlib-only.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in `project/issues/`. Before reading or publishing
+tickets, see `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+For triage status values, see `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Before exploring, see `docs/agents/domain.md` for how to use architecture
+decision records.
+
+### Roadmap
+
+When planning work, read `project/roadmap.md` for milestones and areas of work.
